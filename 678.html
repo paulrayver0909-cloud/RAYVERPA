@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portfolio — Paul Rayver D. Alay-ay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0b0b;
+  --muted: #dcdcdc;
+  --accent: #b30000;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: 100%;
+  background: var(--bg);
+  font-family: "Montserrat", sans-serif;
+  color: #fff;
+}
+
+.appbar {
+  height: 60px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 20px;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+}
+
+.btn-top {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 16px;
+  margin-left: 10px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-top:hover { background: #ff0000; }
+
+.slider-wrap {
+  position: relative;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(.2,.9,.3,1);
+}
+
+.slide {
+  min-width: 100%;
+  height: calc(100vh - 60px);
+  padding: 30px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* NAV BUTTONS */
+.nav-buttons {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  gap: 10px;
+}
+
+.next-btn, .prev-btn {
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+  background: var(--accent);
+}
+
+.next-btn:hover, .prev-btn:hover { background: #ff0000; }
+
+/* HERO */
+.hero {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-text h1 { font-size: 48px; color: var(--accent); margin: 10px 0; }
+.hero-text h2 { font-size: 24px; margin-bottom: 10px; }
+.hero-text p { font-size: 17px; color: var(--muted); line-height:1.6; }
+
+/* HERO IMAGE FIX */
+.hero-img-box {
+  width: auto;
+  max-width: 500px;  /* slightly wider */
+  height: 500px;     /* tall enough to show full head */
+  background: #1a1a1a;
+  border: 3px solid var(--accent);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-img-box img {
+  width: auto;
+  height: 100%;
+  object-fit: contain; 
+  background: black;
+  border-radius: 5px;
+}
+
+/* EDUCATION */
+.education h2 { font-size: 40px; text-align: center; margin-bottom: 30px; }
+
+.edu-list {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.edu-item {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.edu-logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid var(--accent);
+  margin-bottom: 12px;
+}
+
+.edu-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ACHIEVEMENTS */
+.achievements h2 { font-size: 40px; text-align: center; margin-bottom: 30px; }
+
+.ach-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.ach-item {
+  padding: 40px;
+  background: #1a1a1a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* FAMILY */
+.family h2 { font-size: 40px; text-align: center; }
+
+.family-grid {
+  max-width: 950px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding-right: 140px;
+}
+
+.family-card {
+  padding: 16px;
+  background: #1a1a1a;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.family-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid var(--accent);
+  margin-bottom: 14px;
+}
+
+.family-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CLASS PHOTO */
+.class-photo-box {
+  width: 100%;
+  max-width: 900px;
+  border: 4px solid var(--accent);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.class-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #1a1a1a;
+}
+
+/* BATCHMATES */
+.batchmates h2 { font-size: 40px; }
+
+.batchmates-container {
+  max-width: 1350px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.batch-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  font-size: 9px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .hero { flex-direction: column; gap: 20px; }
+  .hero-img-box { width: 280px; height: 280px; }
+
+  .edu-list { grid-template-columns: 1fr 1fr; }
+
+  .family-grid { grid-template-columns: 1fr; padding-right: 0; max-width: 90%; }
+
+  .batchmates-container { grid-template-columns: 1fr; }
+  .batch-col { grid-template-columns: 1fr 1fr; font-size: 7px; gap: 2px; }
+
+  .class-photo-box { height: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="appbar">
+<button class="btn-top" data-slide="0">Home</button>
+<button class="btn-top" data-slide="1">Educational Attainment</button>
+<button class="btn-top" data-slide="2">Achievements</button>
+<button class="btn-top" data-slide="3">My Family</button>
+<button class="btn-top" data-slide="4">My Batchmates</button>
+</header>
+
+<div class="slider-wrap">
+<div class="slider" id="slider">
+
+<!-- HOME -->
+<section class="slide hero" data-index="0">
+<div class="hero-text">
+<h2>HELLO! WELCOME</h2>
+<h1>I'm Paul Rayver D. Alay-ay</h1>
+<p>A competent Bachelor of Science in Computer Science student at the University of the Cordilleras. Highly skilled in web development with strong proficiency in computer programming, ensuring the creation of high-quality, efficient, and user-focused websites. Experienced in managing diverse tasks and responsibilities with precision, dedication, and a commitment to delivering exceptional results.</p>
+</div>
+
+<div class="hero-img-box">
+<img src="https://uploads.onecompiler.io/4435ez9fj/443jnypph/DSD_1466.JPG" alt="Paul">
+</div>
+
+<div class="nav-buttons">
+<button class="next-btn" data-next>Next →</button>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section class="slide education" data-index="1">
+<h2>Educational Attainment</h2>
+
+<div class="edu-list">
+<div class="edu-item">
+<div class="edu-logo"><img src="https://uploads.onecompiler.io/4435ez9fj/444wwpxkt/VIS.jpg"></div>
+<div><h3>Primary Education</h3><p>Virac Integrated School — Graduated 2019</p></div>
+</div>
+
+<div class="edu-item">
+<div class="edu-logo"><img src="https://uploads.onecompiler.io/4435ez9fj/444wwpxkt/SLHSB.jpg"></div>
+<div><h3>Secondary Education</h3><p>Saint Louis High School of Balatoc Inc. — Graduated 2023</p></div>
+</div>
+
+<div class="edu-item">
+<div class="edu-logo"><img src="https://uploads.onecompiler.io/4435ez9fj/444wwpxkt/AMPMNHS.jpg"></div>
+<div><h3>Senior High School</h3><p>Alejo M. Pacalso Memorial National High School — Graduated 2025, HUMSS Strand</p></div>
+</div>
+
+<div class="edu-item">
+<div class="edu-logo"><img src="https://uploads.onecompiler.io/4435ez9fj/444wwpxkt/UC.jpg"></div>
+<div><h3>Tertiary Education</h3><p>University of the Cordilleras — BS Computer Science (Ongoing)</p></div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="prev-btn" data-prev>Previous ←</button>
+<button class="next-btn" data-next>Next →</button>
+</div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="slide achievements" data-index="2">
+<h2>Achievements</h2>
+
+<div class="ach-grid">
+<div class="ach-item">Sayawit Champion — 2017</div>
+<div class="ach-item">Drum and Lyre 3rd Place — 2017</div>
+<div class="ach-item">BCT Productivity & Multimedia Training — 2019</div>
+<div class="ach-item">Volleyball District Meet (4th Place) — 2022</div>
+<div class="ach-item">Work Immersion — 2025</div>
+<div class="ach-item">Speaker & Facilitator — Growth Hub Communication Literacy (2025)</div>
+</div>
+
+<div class="nav-buttons">
+<button class="prev-btn" data-prev>Previous ←</button>
+<button class="next-btn" data-next>Next →</button>
+</div>
+</section>
+
+<!-- FAMILY -->
+<section class="slide family" data-index="3">
+<h2>My Family</h2>
+
+<div class="family-grid">
+<div class="family-card">
+<div class="family-photo"><img src="https://uploads.onecompiler.io/4435ez9fj/445ax3g7v/IMG_20251121_195013.png"></div>
+<h3>Mother</h3>
+<h3>Leigh Shalinee Alay-ay</h3>
+<p>This is my Mama Leslie, right now she's in Turkey working as a Care Giver for more than 10 years.</p>
+</div>
+
+<div class="family-card">
+<div class="family-photo"><img src="https://uploads.onecompiler.io/4435ez9fj/445gumsfh/IMG_20251123_183654.jpg"></div>
+<h3>Father</h3>
+<h3>Jerry O. Dacumos</h3>
+<p>This is my Lolo Jerry but I called here Papa Jerry because he is the one who take good care of me since when I was a baby.</p>
+</div>
+
+<div class="family-card">
+<div class="family-photo"><img src="https://uploads.onecompiler.io/4435ez9fj/445ax3g7v/IMG_20251121_193414.jpg"></div>
+<h3>Bestfriend</h3>
+<h3>Ghed Jacob Bugnay</h3>
+<p>This is Jacob sometimes I called him "Kobe". He and I were baptized together and that's where we became close and became best friend and we treat each other as brother.</p>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="prev-btn" data-prev>Previous ←</button>
+<button class="next-btn" data-next>Next →</button>
+</div>
+</section>
+
+<!-- BATCHMATES -->
+<section class="slide batchmates" data-index="4">
+<h2>My Batchmates</h2>
+
+<div class="batchmates-container">
+
+<div class="batch-col">
+<p>ABDULKADER, FAISAL</p>
+<p>ABEN, ZEIUS</p>
+<p>ABUAN, CRIS JULIAN</p>
+<p>AGALED, EDEZIE</p>
+<p>ALAY-AY, PAUL RAYVER</p>
+<p>ALCUIZAR, JUSTIN</p>
+<p>ANAYDOS, CHEZEN</p>
+<p>ANTONIO, BLAS SEBASTIAN</p>
+<p>ANTONIO, HART HENDRICKS</p>
+<p>ASPILAN, JOCHRISSE</p>
+<p>BAYAWA, SARRICK MAE</p>
+<p>BUGNOSEN, JEMIMAH</p>
+<p>CALIMQUIM, MARIANNE ALEXEI</p>
+<p>DONATO, TOM IRIC</p>
+<p>DURANTE, JACOB</p>
+<p>FAJARDO, KATHRYN BEYONCE</p>
+<p>FAJARDO, KATHRYZ BEYONCE</p>
+<p>FLORES, MARY ANGELYN</p>
+<p>GAPASIN, KEN CADE</p>
+<p>GONZALES, MHARVINNE LOUISSE</p>
+</div>
+
+<div class="class-photo-box">
+<img src="https://uploads.onecompiler.io/4435ez9fj/445yj36fp/IMG_20251128_151758.jpg" alt="Class Photo">
+</div>
+
+<div class="batch-col">
+<p>GUALDO, ROJAN JULES</p>
+<p>GUERRERO, DEWEY</p>
+<p>KERYAO, GRACE</p>
+<p>LORILLA, RONALD</p>
+<p>LOZANO, KYRO CHRISTOPHER</p>
+<p>MAHILUM, DHELLMAR</p>
+<p>MENDOZA, JUSTINE KHURT</p>
+<p>NAPENAS, LEA</p>
+<p>OBONGEN, GIAN CARLO</p>
+<p>PAGNAS, XHIRO CHIYAM</p>
+<p>PATIAG, JARED JANWEL</p>
+<p>POCLING, TRICIA</p>
+<p>RAMOS, PRINCESS REIGN</p>
+<p>RODRIGUEZ, HARVEY</p>
+<p>RODRIGUEZ, SEAN VINCENT</p>
+<p>SANTOS, KENT SER FRANCIS</p>
+<p>SEVILLA, RONNEL</p>
+<p>SILIN, CLARK JONATHAN</p>
+<p>UGADDAN, SHAQUIL HANZ</p>
+<p>VICENTE, EDISON</p>
+</div>
+
+</div>
+
+<div class="nav-buttons">
+<button class="prev-btn" data-prev>Previous ←</button>
+</div>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  const slider = document.getElementById('slider');
+  const slides = Array.from(slider.querySelectorAll('.slide'));
+  let current = 0;
+
+  function applyTransform() {
+    const offset = - current * window.innerWidth;
+    slider.style.transform = `translateX(${offset}px)`;
+  }
+
+  function goToSlide(i) {
+    current = (i + slides.length) % slides.length;
+    applyTransform();
+  }
+
+  document.querySelectorAll('.btn-top').forEach(btn => {
+    btn.addEventListener('click', () => goToSlide(Number(btn.getAttribute('data-slide'))));
+  });
+
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => goToSlide(current + 1));
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(btn => {
+    btn.addEventListener('click', () => goToSlide(current - 1));
+  });
+
+  window.addEventListener('resize', applyTransform);
+  applyTransform();
+})();
+</script>
+
+</body>
+</html>
+
